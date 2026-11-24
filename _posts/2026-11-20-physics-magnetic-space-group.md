@@ -87,3 +87,75 @@ $$
 \end{equation}
 $$
 Then, in BCS website, enter the `Identify magnetic group` menu in the `Magnetic Symmetry and Applications` menu. If we write the general positions above, one can see that MSG is classified as $C2'/m'$ (12.62). It belongs to Type-II MSG. At this time, the magnetic point group is simply $2'/m'$ with the translation part, $C$, removed.
+
+## Irrep of 1D ferromagnetic chain model
+In this section, we demonstrate how to determine the irreducible representations (irreps) of eigenstates using a simple model. The 1D ferromagnetic (FM) chain model is expressed as follows:
+$$
+\begin{equation}
+\begin{aligned}
+H &= -J\sum_{i}\mathbf{S}_{i}\cdot\mathbf{S}_{i+1} - h\sum_{i}S^{z}_{i} \\
+&= -J\sum_{i}\left[S^{z}_{i}S^{z}_{i+1}+\frac{1}{2}(S^{+}_{i}S^{-}_{i+1}+S^{+}_{i+1}S^{-}_{i})\right] - h\sum_{i}S^{z}_{i}
+\end{aligned}
+\end{equation}
+$$
+where $J > 0$ and $h > 0$ [Read more details on the model in Spin stiffness note.]. By applying the Holstein-Primakoff (HP) transformation—a method for converting spin operators into bosonic operators—followed by the linear spin-wave approximation (LWSA), we obtain the following:
+$$
+\begin{equation}
+\begin{aligned}
+S^{z}_{i} = S - a^{\dagger}_{i}a_{i},\, S^{+}_{i} \simeq \sqrt{2S}a_{i},\, S^{-}_{i} \simeq \sqrt{2S}a^{\dagger}_{i}
+\end{aligned}
+\end{equation}
+$$
+For example, $S^{z}_{i}S^{z}_{i+1}$ transforms into $S^{2} -S(a^{\dagger}_{i+1}a_{i+1} + a^{\dagger}_{i}a_{i})$, and $- h\sum_{i}S^{z}_{i}$ transforms into $-hNS + \sum_{i} ha^{\dagger}_{i}a_{i}$. Transforming all the terms yields the following:
+$$
+\begin{equation}
+\begin{aligned}
+H &=  JS\sum_{i}(a^{\dagger}_{i+1}a_{i+1} + a^{\dagger}_{i}a_{i} - a_{i}a^{\dagger}_{i+1} - a_{i+1}a^{\dagger}_{i}) \\
+&-hNS -JNS^{2} + \sum_{i} ha^{\dagger}_{i}a_{i}
+\end{aligned}
+\end{equation}
+$$
+The ground state is the ferromagnetic state $\ket{\rm FM}$, in which all spins are aligned in the same direction. From this, we can define a one-magnon basis state—representing an excitation of a single spin at the $j$-th site—as $\ket{j} = a^{\dagger}_{j}\ket{\rm FM}$. Applying the operators to this state yields the following relations:
+$$
+\begin{equation}
+\begin{aligned}
+\sum_{i}a^{\dagger}_{i+1}a_{i}\ket{j} &= a^{\dagger}_{j+1}a_{j}\ket{j} = \ket{j+1}, \\
+\sum_{i}a^{\dagger}_{i}a_{i+1}\ket{j} &= a^{\dagger}_{j-1}a_{j}\ket{j} = \ket{j-1}, \\
+\sum_{i}a^{\dagger}_{i}a_{i}\ket{j} &= \ket{j}.
+\end{aligned}
+\end{equation}
+$$
+where $i$ is the summation index and $j$ is the site index. Then, $H\ket{j}$ can be expressed as follows:
+$$
+\begin{equation}
+H\ket{j} = (E_0 + h +2JS)\ket{j} - JS\ket{j+1} - JS\ket{j-1}
+\end{equation}
+$$
+where $E_0 = -JNS^{2} - hNS$. To diagonalize this Hamiltonian, we utilize the translation symmetry with respect to $j$. Through a Fourier transformation, we can express the system in terms of a momentum basis:
+$$
+\ket{k} = \frac{1}{\sqrt{N}}\sum_{j} e^{ikR_{j}} \ket{j},\,\ket{j} = \frac{1}{\sqrt{N}}\sum_{k} e^{-ikR_{j}} \ket{k}
+$$
+The action of $H$ on $\ket{k}$ is expanded as follows:
+$$
+\begin{equation}
+\begin{aligned}
+H\ket{k} &= \frac{1}{\sqrt{N}}\sum_{j}e^{ikR_{j}}H\ket{j} \\
+&= \frac{1}{\sqrt{N}}\sum_{j}e^{ikR_{j}}[(E_{0}+h+2JS)\ket{j}-JS\ket{j+1}-JS\ket{j-1}] \\
+&= \frac{1}{\sqrt{N}}\sum_{j}[(E_{0}+h+2JS)e^{ikR_{j}} - JS(e^{ikR_{j+1}} + e^{ikR_{j-1}})]\ket{j} \\
+&= \frac{1}{\sqrt{N}}\sum_{j}e^{ikR_{j}}\ket{j}[(E_{0}+h+2JS) - JS(e^{ika} + e^{-ika})] \\
+&= [(E_{0}+h+2JS) - 2JS\cos ka]\ket{k}
+\end{aligned}
+\end{equation}
+$$
+Thus, the eigenvalue is $(E_{0}+h+2JS) - 2JS\cos ka$. Next, we examine how the eigenstate $\ket{k}$ transforms under the symmetry operators of this system. The chain model possesses both translational symmetry and inversion symmetry, denoted by $T_{a}$ and $P$, respectively. Applying the operator to $\ket{k}$ yields the following relations:
+$$
+\begin{equation}
+\begin{aligned}
+T_{a}\ket{k} &= \frac{1}{\sqrt{N}}\sum_{j}e^{ikR_{j}}T_{a}\ket{j} = \frac{1}{\sqrt{N}}\sum_{j}e^{ikR_{j}}\ket{j+1} \\
+&= \frac{1}{\sqrt{N}}\sum_{j}e^{ikR_{j-1}}\ket{j} = e^{-ika}\ket{k}, \\
+P\ket{k} &= \frac{1}{\sqrt{N}}\sum_{j}e^{ikR_{j}}\ket{-j} \\
+&= \frac{1}{\sqrt{N}}\sum_{j}e^{ikR_{-j}}\ket{j} = \ket{-k}
+\end{aligned}
+\end{equation}
+$$
+From this, two points can be inferred: $\ket{k}$ forms a one-dimensional irreducible representation (irrep) $e^{-ika}$ under translation. Furthermore, since $P\ket{k} = \ket{-k}$, the state $\ket{k}$ does not form an irrep of the full symmetry group—which includes inversion—for a general $k \neq 0$. Instead, a combination of $\ket{k}$ and $\ket{-k}$ can form a two-dimensional irrep of the full symmetry group. The key takeaway from this example is that if applying a symmetry operator of a given system to an eigenstate results in the state being multiplied by a constant, one can directly identify a one-dimensional irrep from this relationship.
