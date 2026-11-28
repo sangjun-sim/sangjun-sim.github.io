@@ -11,7 +11,7 @@ toc: true
 
 ## Magnon-magnon interaction
 
-For a simple ferromagnet dimer model, I want to see the role of symmetry in determining the quartic Hamiltonian. The conclusion I found is that symmetry reduces the interaction terms. First, I start with $H = -J\mathbf{S}_{a}\cdot \mathbf{S}_{b}$, where $a$ and $b$ denote the sites. In this case, there is an inversion symmetry connecting between two sites. The Holstein-Primakoff transformation to $H$ yields:
+For a simple ferromagnet dimer model, I want to see the role of symmetry in determining the quartic Hamiltonian. The conclusion I found is that symmetry reduces the interaction terms. First, I start with $H = -J\mathbf{S}_{a}\cdot \mathbf{S}_{b}$, where $a$ and $b$ denote the sites. In this case, there is an inversion symmetry connecting between two sites. The Heisenberg Hamiltonian $H$ is written as:
 
 $$
 \begin{equation}
@@ -19,7 +19,7 @@ H = -J\left[S^{z}_{a}S^{z}_{b} + \frac{1}{2}(S^{+}_{a}S^{-}_{b} + S^{-}_{a}S^{+}
 \end{equation}
 $$
 
-Using $S^{z}_{i} = S - a^{\dagger}_{i}a_{i}$, one obtains:
+From Holstein-Primakoff transformation, $S^{z}_{i} = S - a^{\dagger}_{i}a_{i}$. The first term of $H$ is given by:
   
 $$
 \begin{equation}
@@ -27,7 +27,7 @@ $$
 \end{equation}
 $$
 
-From $S^{\dagger}_{i} = \sqrt{2S-a^{\dagger}_{i}a_{i}}a_{i}$, $S^{\dagger}_{i} \simeq \sqrt{2S}(1-a^{\dagger}_{i}a_{i}/4S)a_{i}$,
+The fourth order expansion of $S^{\dagger}_{i} = \sqrt{2S-a^{\dagger}_{i}a_{i}}a_{i}$, $S^{\dagger}_{i} \simeq \sqrt{2S}(1-a^{\dagger}_{i}a_{i}/4S)a_{i}$ yields:
 
 $$
 \begin{equation}
